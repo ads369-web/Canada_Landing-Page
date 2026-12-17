@@ -82,10 +82,14 @@ export async function POST(req: Request) {
         if (!error && isNew) {
           try {
             const mail = buildConfirmationEmail(name, lang);
-            const { error: mailError } = await resend.emails.send({
+            // Sending uses its own send-only key for worlddivinelight.org when set.
+            const sender = process.env.RESEND_SEND_API_KEY
+              ? new Resend(process.env.RESEND_SEND_API_KEY)
+              : resend;
+            const { error: mailError } = await sender.emails.send({
               from:
                 process.env.RESEND_FROM_EMAIL ||
-                "Vancouver Spiritual Center <noreply@la.worlddivinelight.org>",
+                "Vancouver Spiritual Center <noreply@worlddivinelight.org>",
               to: email,
               replyTo: process.env.CONTACT_TO_EMAIL || "info-canada@worlddivinelight.org",
               subject: mail.subject,

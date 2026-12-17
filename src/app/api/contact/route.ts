@@ -9,11 +9,12 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Name and email are required" }, { status: 400 });
     }
 
-    if (process.env.RESEND_API_KEY) {
-      const resend = new Resend(process.env.RESEND_API_KEY);
+    const sendKey = process.env.RESEND_SEND_API_KEY || process.env.RESEND_API_KEY;
+    if (sendKey) {
+      const resend = new Resend(sendKey);
       const fromAddress =
         process.env.RESEND_FROM_EMAIL ||
-        "Vancouver Spiritual Center <noreply@la.worlddivinelight.org>";
+        "Vancouver Spiritual Center <noreply@worlddivinelight.org>";
       const toAddress =
         process.env.CONTACT_TO_EMAIL || "info-canada@worlddivinelight.org";
 
