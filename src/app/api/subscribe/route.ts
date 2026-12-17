@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { TRANSLATIONS, type Lang } from "@/lib/translations";
+import { buildConfirmationEmail } from "@/lib/confirmationEmail";
 
 // Newsletter sign-up. Kept separate from /api/contact (reservation requests).
 // Stores the subscriber in (1) a Resend segment, which handles broadcasts and
@@ -53,17 +54,49 @@ export async function POST(req: Request) {
     if (process.env.RESEND_API_KEY && process.env.RESEND_SEGMENT_ID) {
       configured.resend = true;
       const resend = new Resend(process.env.RESEND_API_KEY);
-      const { error } = await resend.contacts.create({
-        email,
-        firstName: first,
-        lastName: last,
-        unsubscribed: false,
-        segments: [{ id: process.env.RESEND_SEGMENT_ID }],
-      });
-      if (!error || /already|exist/i.test(error.message ?? "")) {
+
+      // Resend treats a repeat sign-up as an update and never errors, so check first.
+      // A known contact is left untouched, which also keeps anyone who unsubscribed
+      // from being re-subscribed by a repeat form submission.
+      const existing = await resend.contacts.get(email);
+      const alreadyKnown = !existing.error;
+      const isNew = existing.error?.statusCode === 404;
+
+      if (alreadyKnown) {
         resendOk = true;
       } else {
-        console.error("Resend contact error:", error);
+        const { error } = await resend.contacts.create({
+          email,
+          firstName: first,
+          lastName: last,
+          unsubscribed: false,
+          segments: [{ id: process.env.RESEND_SEGMENT_ID }],
+        });
+        if (!error) {
+          resendOk = true;
+        } else {
+          console.error("Resend contact error:", error);
+        }
+
+        // Thank-you email, only for a brand-new contact.
+        if (!error && isNew) {
+          try {
+            const mail = buildConfirmationEmail(name, lang);
+            const { error: mailError } = await resend.emails.send({
+              from:
+                process.env.RESEND_FROM_EMAIL ||
+                "Vancouver Spiritual Center <noreply@la.worlddivinelight.org>",
+              to: email,
+              replyTo: process.env.CONTACT_TO_EMAIL || "info-canada@worlddivinelight.org",
+              subject: mail.subject,
+              html: mail.html,
+              text: mail.text,
+            });
+            if (mailError) console.error("Confirmation email error:", mailError);
+          } catch (err) {
+            console.error("Confirmation email exception:", err);
+          }
+        }
       }
     }
 
