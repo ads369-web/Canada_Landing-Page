@@ -5,7 +5,7 @@ Official landing page for the Vancouver Spiritual Center (Burnaby, BC) of the Wo
 - **Branch**: Vancouver Spiritual Center (Burnaby, BC, Canada)
 - **Address**: 2800 Douglas Road, Unit E, Burnaby, B.C. V5C 5B7
 - **Phone**: +1 (604) 568-2867
-- **Email**: info-can@worlddivinelight.org
+- **Email**: info-canada@worlddivinelight.org
 - **Organization**: World Divine Light Organization (Sekai Mahikari Bunmei Kyodan)
 - **Status**: Federal Non-Profit Corporation in Canada
 

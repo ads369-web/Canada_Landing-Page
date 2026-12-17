@@ -15,7 +15,7 @@ export async function POST(req: Request) {
         process.env.RESEND_FROM_EMAIL ||
         "Vancouver Spiritual Center <noreply@la.worlddivinelight.org>";
       const toAddress =
-        process.env.CONTACT_TO_EMAIL || "info-can@worlddivinelight.org";
+        process.env.CONTACT_TO_EMAIL || "info-canada@worlddivinelight.org";
 
       const { data, error } = await resend.emails.send({
         from: fromAddress,
