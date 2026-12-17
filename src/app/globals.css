@@ -115,11 +115,11 @@ h1, h2, h3, h4 {
 
 /* Accessible clean accordion details */
 .faq-accordion details {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(28, 25, 23, 0.14);
   transition: border-color 0.25s ease;
 }
 .faq-accordion details:hover {
-  border-color: rgba(255, 255, 255, 0.25);
+  border-color: rgba(28, 25, 23, 0.3);
 }
 
 .faq-accordion details > summary {

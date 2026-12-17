@@ -15,6 +15,9 @@ export default function Home() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+  const [subData, setSubData] = useState({ name: "", email: "", consent: false, website: "" });
+  const [isSubscribing, setIsSubscribing] = useState(false);
+  const [subStatus, setSubStatus] = useState<"idle" | "success" | "error">("idle");
 
   // Sync language with URL query parameter (?lang=ja) or localStorage
   useEffect(() => {
@@ -99,6 +102,31 @@ export default function Home() {
       setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleSubscribeSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubscribing(true);
+    setSubStatus("idle");
+
+    try {
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...subData, language: lang }),
+      });
+
+      if (res.ok) {
+        setSubStatus("success");
+        setSubData({ name: "", email: "", consent: false, website: "" });
+      } else {
+        setSubStatus("error");
+      }
+    } catch {
+      setSubStatus("error");
+    } finally {
+      setIsSubscribing(false);
     }
   };
 
@@ -712,29 +740,29 @@ export default function Home() {
       </section>
 
       {/* ================= 8. FAQ (MINIMALIST CALM SANCTUARY ACCORDION) ================= */}
-      <section id="faq" aria-labelledby="faq-heading" className="faq-accordion py-24 sm:py-32 bg-[#141312] text-white">
+      <section id="faq" aria-labelledby="faq-heading" className="faq-accordion py-24 sm:py-32 bg-[#F2ECE4] text-[#1C1917] border-t border-[#1C1917]/10">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           
           <div className="text-center mb-16 reveal-item">
             <span className="text-[11px] uppercase tracking-[0.25em] text-[#4A6B5D] font-semibold block mb-3 font-sans">
               {t.faq.badge}
             </span>
-            <h2 id="faq-heading" className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">
+            <h2 id="faq-heading" className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1C1917] mb-3">
               {t.faq.title}
             </h2>
             <div className="w-10 h-[1.5px] bg-[#4A6B5D] mx-auto mt-5"></div>
           </div>
 
-          <div className="border-t border-white/12">
+          <div className="border-t border-[#1C1917]/12">
             {t.faq.items.map((item, idx) => (
               <details key={idx} className="py-6 group" open>
-                <summary className="font-serif text-base sm:text-lg text-white font-medium flex items-center justify-between gap-4">
+                <summary className="font-serif text-base sm:text-lg text-[#1C1917] font-medium flex items-center justify-between gap-4">
                   <span>{item.q}</span>
-                  <span className="text-white/40 group-open:rotate-45 transition-transform text-xl font-sans font-light">
+                  <span className="text-[#1C1917]/50 group-open:rotate-45 transition-transform text-xl font-sans font-light">
                     +
                   </span>
                 </summary>
-                <div className="mt-4 text-sm sm:text-base text-white/70 leading-relaxed font-sans pl-2">
+                <div className="mt-4 text-sm sm:text-base text-[#4A443E] leading-relaxed font-sans pl-2">
                   {item.a}
                 </div>
               </details>
@@ -742,12 +770,12 @@ export default function Home() {
           </div>
 
           <div className="text-center mt-12 space-y-4 reveal-item delay-200">
-            <p className="text-xs sm:text-sm text-white/60 font-serif">
+            <p className="text-xs sm:text-sm text-[#6B645C] font-serif">
               {t.faq.prompt}
             </p>
             <a 
               href="#booking" 
-              className="inline-flex items-center justify-center px-7 py-3 rounded-full border border-white/20 hover:border-[#4A6B5D] text-white text-xs tracking-wider uppercase font-medium transition-colors"
+              className="inline-flex items-center justify-center px-7 py-3 rounded-full border border-[#1C1917]/25 hover:border-[#7A1A3A] hover:text-[#7A1A3A] text-[#1C1917] text-xs tracking-wider uppercase font-medium transition-colors"
             >
               {t.faq.cta}
             </a>
@@ -757,14 +785,14 @@ export default function Home() {
       </section>
 
       {/* ================= 9. CTA BANNER, RESERVATION FORM & DOJO INFO ================= */}
-      <section id="booking" className="py-24 sm:py-32 bg-[#1E1D1A] text-[#FAF7F2] border-t border-white/10">
+      <section id="booking" className="py-24 sm:py-32 bg-[#FAF7F2] text-[#1C1917] border-t border-[#1C1917]/10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           
           <div className="text-center max-w-2xl mx-auto mb-16 reveal-item">
             <span className="text-[11px] uppercase tracking-[0.25em] text-[#4A6B5D] font-semibold block mb-3 font-sans">
               {t.booking.badge}
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1C1917] mb-3">
               {t.booking.heading}
             </h2>
             <p className="text-xs sm:text-sm text-[#4A6B5D] font-medium tracking-wide">
@@ -775,7 +803,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             
             {/* Reservation Form */}
-            <div className="lg:col-span-7 bg-[#FAF7F2] text-[#1C1917] rounded-3xl p-7 sm:p-10 shadow-xl reveal-item delay-100">
+            <div className="lg:col-span-7 bg-white text-[#1C1917] rounded-3xl p-7 sm:p-10 shadow-sm border border-[#1C1917]/10 reveal-item delay-100">
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] mb-2">
                 {t.booking.form.title}
               </h3>
@@ -806,7 +834,7 @@ export default function Home() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder={t.booking.form.fullNamePlaceholder} 
-                      className="w-full px-4 py-3 rounded-xl border border-[#1C1917]/15 bg-white text-sm text-[#1C1917] focus:outline-none focus:border-[#7A1A3A] transition-colors"
+                      className="w-full px-4 py-3 rounded-xl border border-[#1C1917]/15 bg-[#FAF7F2] text-sm text-[#1C1917] focus:outline-none focus:border-[#7A1A3A] transition-colors"
                     />
                   </div>
 
@@ -822,7 +850,7 @@ export default function Home() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder={t.booking.form.emailPlaceholder} 
-                        className="w-full px-4 py-3 rounded-xl border border-[#1C1917]/15 bg-white text-sm text-[#1C1917] focus:outline-none focus:border-[#7A1A3A] transition-colors"
+                        className="w-full px-4 py-3 rounded-xl border border-[#1C1917]/15 bg-[#FAF7F2] text-sm text-[#1C1917] focus:outline-none focus:border-[#7A1A3A] transition-colors"
                       />
                     </div>
                     <div>
@@ -835,7 +863,7 @@ export default function Home() {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder={t.booking.form.phonePlaceholder} 
-                        className="w-full px-4 py-3 rounded-xl border border-[#1C1917]/15 bg-white text-sm text-[#1C1917] focus:outline-none focus:border-[#7A1A3A] transition-colors"
+                        className="w-full px-4 py-3 rounded-xl border border-[#1C1917]/15 bg-[#FAF7F2] text-sm text-[#1C1917] focus:outline-none focus:border-[#7A1A3A] transition-colors"
                       />
                     </div>
                   </div>
@@ -849,7 +877,7 @@ export default function Home() {
                       type="datetime-local" 
                       value={formData.preferredTime}
                       onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-[#1C1917]/15 bg-white text-sm text-[#6B645C] focus:outline-none focus:border-[#7A1A3A] transition-colors"
+                      className="w-full px-4 py-3 rounded-xl border border-[#1C1917]/15 bg-[#FAF7F2] text-sm text-[#6B645C] focus:outline-none focus:border-[#7A1A3A] transition-colors"
                     />
                   </div>
 
@@ -863,7 +891,7 @@ export default function Home() {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder={t.booking.form.notesPlaceholder}
-                      className="w-full px-4 py-3 rounded-xl border border-[#1C1917]/15 bg-white text-sm text-[#1C1917] focus:outline-none focus:border-[#7A1A3A] transition-colors"
+                      className="w-full px-4 py-3 rounded-xl border border-[#1C1917]/15 bg-[#FAF7F2] text-sm text-[#1C1917] focus:outline-none focus:border-[#7A1A3A] transition-colors"
                     ></textarea>
                   </div>
 
@@ -888,29 +916,29 @@ export default function Home() {
             <div className="lg:col-span-5 space-y-6 reveal-item delay-200">
               
               {/* Quick Contact Card */}
-              <div className="bg-white/5 border border-white/10 rounded-3xl p-7 text-sm">
-                <h4 className="font-serif font-bold text-white text-lg mb-4">
+              <div className="bg-white border border-[#1C1917]/10 rounded-3xl p-7 text-sm shadow-sm">
+                <h4 className="font-serif font-bold text-[#1C1917] text-lg mb-4">
                   {t.booking.contactCard.title}
                 </h4>
-                <div className="space-y-3 text-white/80 text-xs sm:text-sm font-sans leading-relaxed">
-                  <p>📍 <strong className="text-white">{t.booking.contactCard.addressLabel}</strong> {t.booking.contactCard.addressVal}</p>
-                  <p>🕒 <strong className="text-white">{t.booking.contactCard.hoursLabel}</strong> {t.booking.contactCard.hoursVal}</p>
+                <div className="space-y-3 text-[#4A443E] text-xs sm:text-sm font-sans leading-relaxed">
+                  <p>📍 <strong className="text-[#1C1917]">{t.booking.contactCard.addressLabel}</strong> {t.booking.contactCard.addressVal}</p>
+                  <p>🕒 <strong className="text-[#1C1917]">{t.booking.contactCard.hoursLabel}</strong> {t.booking.contactCard.hoursVal}</p>
                   <p>
-                    📞 <strong className="text-white">{t.booking.contactCard.phoneLabel}</strong>{" "}
+                    📞 <strong className="text-[#1C1917]">{t.booking.contactCard.phoneLabel}</strong>{" "}
                     <a href="tel:+16045682867" className="text-[#4A6B5D] hover:underline font-medium">
                       +1 (604) 568-2867
                     </a>
                   </p>
                   <p>
-                    ✉️ <strong className="text-white">{t.booking.contactCard.emailLabel}</strong>{" "}
-                    <a href="mailto:info-can@worlddivinelight.org" className="text-[#4A6B5D] hover:underline font-medium">
-                      info-can@worlddivinelight.org
+                    ✉️ <strong className="text-[#1C1917]">{t.booking.contactCard.emailLabel}</strong>{" "}
+                    <a href="mailto:info-canada@worlddivinelight.org" className="text-[#4A6B5D] hover:underline font-medium">
+                      info-canada@worlddivinelight.org
                     </a>
                   </p>
                 </div>
 
                 {/* Direct Action Buttons: Voice Call & Email (Zero SMS) */}
-                <div className="mt-6 pt-5 border-t border-white/10 flex gap-3">
+                <div className="mt-6 pt-5 border-t border-[#1C1917]/10 flex gap-3">
                   <a 
                     href="tel:+16045682867" 
                     className="flex-1 py-3 rounded-full bg-[#7A1A3A] hover:bg-[#5E122B] text-white font-medium text-xs tracking-wider uppercase text-center transition-all shadow-sm flex items-center justify-center gap-1.5"
@@ -918,20 +946,20 @@ export default function Home() {
                     {t.booking.contactCard.callBtn}
                   </a>
                   <a 
-                    href="mailto:info-can@worlddivinelight.org" 
-                    className="flex-1 py-3 rounded-full border border-white/20 hover:border-[#4A6B5D] text-white font-medium text-xs tracking-wider uppercase text-center transition-all flex items-center justify-center gap-1.5"
+                    href="mailto:info-canada@worlddivinelight.org" 
+                    className="flex-1 py-3 rounded-full border border-[#1C1917]/25 hover:border-[#7A1A3A] hover:text-[#7A1A3A] text-[#1C1917] font-medium text-xs tracking-wider uppercase text-center transition-all flex items-center justify-center gap-1.5"
                   >
                     {t.booking.contactCard.emailBtn}
                   </a>
                 </div>
 
-                <p className="text-[11px] text-white/45 mt-4 pt-3 border-t border-white/5 text-center font-sans tracking-wide">
+                <p className="text-[11px] text-[#6B645C] mt-4 pt-3 border-t border-[#1C1917]/10 text-center font-sans tracking-wide">
                   {t.booking.contactCard.badge}
                 </p>
               </div>
 
               {/* Map Embed */}
-              <div className="rounded-3xl overflow-hidden border border-white/10 h-60 relative">
+              <div className="rounded-3xl overflow-hidden border border-[#1C1917]/10 h-60 relative">
                 <iframe 
                   title="Vancouver Spiritual Center Location"
                   src="https://www.google.com/maps?q=2800%20Douglas%20Road%2C%20Unit%20E%2C%20Burnaby%2C%20B.C.%20V5C%205B7&output=embed"
@@ -958,13 +986,128 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ================= 9b. NEWSLETTER SIGN-UP ================= */}
+      <section id="subscribe" aria-labelledby="subscribe-heading" className="py-20 sm:py-24 bg-white text-[#1C1917] border-t border-[#1C1917]/10">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6">
+
+          <div className="text-center mb-10 reveal-item">
+            <span className="text-[11px] uppercase tracking-[0.25em] text-[#4A6B5D] font-semibold block mb-3 font-sans">
+              {t.subscribe.badge}
+            </span>
+            <h2 id="subscribe-heading" className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1C1917] mb-4">
+              {t.subscribe.title}
+            </h2>
+            <p className="text-sm sm:text-base text-[#4A443E] leading-relaxed font-sans">
+              {t.subscribe.desc}
+            </p>
+            <div className="w-10 h-[1.5px] bg-[#4A6B5D] mx-auto mt-6"></div>
+          </div>
+
+          <div className="bg-[#FAF7F2] border border-[#1C1917]/10 rounded-3xl p-7 sm:p-10 reveal-item delay-100">
+            {subStatus === "success" ? (
+              <div role="status" className="text-center py-4">
+                <h3 className="font-serif font-bold text-[#4A6B5D] text-xl mb-2">
+                  {t.subscribe.successTitle}
+                </h3>
+                <p className="text-sm text-[#4A443E] leading-relaxed font-sans">
+                  {t.subscribe.successDesc}
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubscribeSubmit} className="space-y-5">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="sub-name" className="block text-xs font-semibold uppercase tracking-wider text-[#1C1917] mb-1.5 font-sans">
+                      {t.subscribe.nameLabel}
+                    </label>
+                    <input
+                      id="sub-name"
+                      type="text"
+                      required
+                      maxLength={100}
+                      autoComplete="name"
+                      value={subData.name}
+                      onChange={(e) => setSubData({ ...subData, name: e.target.value })}
+                      placeholder={t.subscribe.namePlaceholder}
+                      className="w-full px-4 py-3 rounded-xl border border-[#1C1917]/15 bg-white text-sm text-[#1C1917] focus:outline-none focus:border-[#7A1A3A] transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="sub-email" className="block text-xs font-semibold uppercase tracking-wider text-[#1C1917] mb-1.5 font-sans">
+                      {t.subscribe.emailLabel}
+                    </label>
+                    <input
+                      id="sub-email"
+                      type="email"
+                      required
+                      maxLength={254}
+                      autoComplete="email"
+                      value={subData.email}
+                      onChange={(e) => setSubData({ ...subData, email: e.target.value })}
+                      placeholder={t.subscribe.emailPlaceholder}
+                      className="w-full px-4 py-3 rounded-xl border border-[#1C1917]/15 bg-white text-sm text-[#1C1917] focus:outline-none focus:border-[#7A1A3A] transition-colors"
+                    />
+                  </div>
+                </div>
+
+                {/* Honeypot field for bots. Hidden from people and assistive tech. */}
+                <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                  <label htmlFor="sub-website">Website</label>
+                  <input
+                    id="sub-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={subData.website}
+                    onChange={(e) => setSubData({ ...subData, website: e.target.value })}
+                  />
+                </div>
+
+                <label htmlFor="sub-consent" className="flex items-start gap-3 cursor-pointer">
+                  <input
+                    id="sub-consent"
+                    type="checkbox"
+                    required
+                    checked={subData.consent}
+                    onChange={(e) => setSubData({ ...subData, consent: e.target.checked })}
+                    className="mt-1 h-4 w-4 shrink-0 accent-[#7A1A3A]"
+                  />
+                  <span className="text-xs sm:text-sm text-[#4A443E] leading-relaxed font-sans">
+                    {t.subscribe.consent}
+                  </span>
+                </label>
+
+                <button
+                  type="submit"
+                  disabled={isSubscribing}
+                  className="w-full py-4 px-6 rounded-full bg-[#7A1A3A] hover:bg-[#5E122B] text-white font-medium text-xs sm:text-sm tracking-wider uppercase transition-all shadow-md disabled:opacity-50 cursor-pointer"
+                >
+                  {isSubscribing ? t.subscribe.submittingBtn : t.subscribe.submitBtn}
+                </button>
+
+                {subStatus === "error" && (
+                  <p role="alert" className="text-xs text-rose-700 text-center font-sans">
+                    {t.subscribe.errorMsg}
+                  </p>
+                )}
+
+                <p className="text-[11px] text-[#6B645C] leading-relaxed font-sans pt-1">
+                  {t.subscribe.note}
+                </p>
+              </form>
+            )}
+          </div>
+
+        </div>
+      </section>
+
       {/* ================= 10. MINIMAL FOOTER ================= */}
-      <footer className="bg-[#0E0D0C] text-white/60 py-12 px-4 text-center text-xs border-t border-white/10 font-sans">
+      <footer className="bg-[#E9E1D4] text-[#6B645C] py-12 px-4 text-center text-xs border-t border-[#1C1917]/10 font-sans">
         <div className="max-w-4xl mx-auto space-y-2">
-          <p className="font-serif text-base sm:text-lg text-white font-bold tracking-wide">
+          <p className="font-serif text-base sm:text-lg text-[#1C1917] font-bold tracking-wide">
             {t.footer.org}
           </p>
-          <p className="text-[11px] text-white/40 tracking-wider">
+          <p className="text-[11px] text-[#6B645C] tracking-wider">
             {t.footer.copyright}
           </p>
         </div>

@@ -138,6 +138,22 @@ export interface Translations {
       badge: string;
     };
   };
+  subscribe: {
+    badge: string;
+    title: string;
+    desc: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    consent: string;
+    note: string;
+    submitBtn: string;
+    submittingBtn: string;
+    successTitle: string;
+    successDesc: string;
+    errorMsg: string;
+  };
   footer: {
     org: string;
     copyright: string;
@@ -353,7 +369,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         successDesc:
           "Thank you for reaching out. We will contact you via email or phone shortly to confirm your session.",
         errorMsg:
-          "Failed to send request. Please try calling us directly or emailing info-can@worlddivinelight.org.",
+          "Failed to send request. Please try calling us directly or emailing info-canada@worlddivinelight.org.",
       },
       contactCard: {
         title: "Vancouver Spiritual Center (Burnaby)",
@@ -368,6 +384,26 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         mapBtn: "Open in Maps ↗",
         badge: "Federal Non-Profit Corporation in Canada",
       },
+    },
+    subscribe: {
+      badge: "Stay Connected",
+      title: "Receive news and event announcements",
+      desc: "Leave your name and email address, and we will let you know about upcoming events and news from the Vancouver Spiritual Center.",
+      nameLabel: "Name *",
+      namePlaceholder: "Jane Doe",
+      emailLabel: "Email Address *",
+      emailPlaceholder: "jane@example.com",
+      consent:
+        "I agree to receive event announcements and news from World Divine Light Organization (Vancouver Spiritual Center) by email. I understand that I can withdraw my consent and unsubscribe at any time.",
+      note:
+        "Every email includes an unsubscribe link, and you may also write to info-canada@worlddivinelight.org at any time to be removed. Your information is used only to send you these messages. Sent by World Divine Light Organization, 2800 Douglas Road, Unit E, Burnaby, B.C. V5C 5B7.",
+      submitBtn: "Subscribe",
+      submittingBtn: "Subscribing...",
+      successTitle: "Thank you for subscribing",
+      successDesc:
+        "You are now on our list. We will send you news and event announcements by email. You can unsubscribe at any time using the link in any email.",
+      errorMsg:
+        "We could not complete your sign-up. Please try again, or email info-canada@worlddivinelight.org.",
     },
     footer: {
       org: "World Divine Light Organization",
@@ -597,6 +633,26 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         mapBtn: "Googleマップで開く ↗",
         badge: "カナダ連邦公認 非営利法人",
       },
+    },
+    subscribe: {
+      badge: "お知らせの登録",
+      title: "イベントやお知らせをメールでお届けします",
+      desc: "お名前とメールアドレスをご登録いただくと、バンクーバー道場からのイベントのご案内やお知らせをお送りします。",
+      nameLabel: "お名前 *",
+      namePlaceholder: "山田 太郎",
+      emailLabel: "メールアドレス *",
+      emailPlaceholder: "yamada@example.com",
+      consent:
+        "真光（World Divine Light Organization、バンクーバー道場）から、イベントのご案内やお知らせをメールで受け取ることに同意します。同意はいつでも取り消すことができ、配信を停止できることを理解しています。",
+      note:
+        "お送りするメールには配信停止のリンクが付いています。info-canada@worlddivinelight.org へご連絡いただいても、いつでも配信を停止できます。ご登録の情報は、これらのご案内の送信にのみ使用します。送信元：World Divine Light Organization、2800 Douglas Road, Unit E, Burnaby, B.C. V5C 5B7。",
+      submitBtn: "登録する",
+      submittingBtn: "登録中...",
+      successTitle: "ご登録ありがとうございます",
+      successDesc:
+        "登録が完了しました。イベントのご案内やお知らせをメールでお送りします。配信は、メール内のリンクからいつでも停止できます。",
+      errorMsg:
+        "登録を完了できませんでした。お手数ですが、もう一度お試しいただくか、info-canada@worlddivinelight.org までご連絡ください。",
     },
     footer: {
       org: "真光（World Divine Light Organization）",
